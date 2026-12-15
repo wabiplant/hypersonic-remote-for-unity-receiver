@@ -455,7 +455,10 @@ namespace HyperSonic
                     next = s; have = true;
                 }
                 if (have) m_Active[id] = next;
-                if (q.Count == 0) m_Pending.Remove(id);
+                // RequeueFront が m_Pending[id] を新しいキューへ差し替えた場合、
+                // ローカルの古い q は空でも辞書側には未公開の遷移が残っている。
+                // 削除判定は古い q ではなく現在の辞書状態で行う。
+                if (!HasPending(id)) m_Pending.Remove(id);
             }
             foreach (var id in finished) { m_Active.Remove(id); m_LastSeen.Remove(id); }
 

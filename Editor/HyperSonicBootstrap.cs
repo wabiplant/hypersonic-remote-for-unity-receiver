@@ -66,6 +66,11 @@ namespace HyperSonic.Editor
                 {
                     if (old.GetComponent<HyperSonicVideoStreamer>() == null)
                         old.gameObject.AddComponent<HyperSonicVideoStreamer>();
+#if HYPERSONIC_UGUI && !HYPERSONIC_NO_UGUI_BRIDGE
+                    if (old.GetComponent<HyperSonicUGUIBridge>() == null)
+                        old.gameObject.AddComponent<HyperSonicUGUIBridge>();
+#endif
+                    EnsureFeeder(old.gameObject);
                     s_SpawnedThisSession = true;
                     return;
                 }
@@ -83,7 +88,31 @@ namespace HyperSonic.Editor
             go.hideFlags = HideFlags.HideAndDontSave;
             go.AddComponent<HyperSonicReceiver>();
             go.AddComponent<HyperSonicVideoStreamer>();
+#if HYPERSONIC_UGUI && !HYPERSONIC_NO_UGUI_BRIDGE
+            go.AddComponent<HyperSonicUGUIBridge>();
+#endif
+            EnsureFeeder(go);
             s_SpawnedThisSession = true;
+        }
+
+        // フィーダーは別アセンブリ (HyperSonic.InputSystem) にあり、Input System
+        // パッケージが無いプロジェクトではそのアセンブリ自体が存在しない。
+        // Editor アセンブリから型を直接参照すると不在時にコンパイルできなくなるため、
+        // 型解決はリフレクションで行い、無ければ何もしない。
+        private static System.Type s_FeederType;
+        private static bool s_FeederTypeResolved;
+
+        private static void EnsureFeeder(GameObject go)
+        {
+            if (!s_FeederTypeResolved)
+            {
+                s_FeederTypeResolved = true;
+                s_FeederType = System.Type.GetType(
+                    "HyperSonic.HyperSonicInputSystemFeeder, HyperSonic.InputSystem");
+            }
+            if (s_FeederType == null) return;
+            if (go.GetComponent(s_FeederType) == null)
+                go.AddComponent(s_FeederType);
         }
     }
 }

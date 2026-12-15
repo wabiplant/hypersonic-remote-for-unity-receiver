@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.2.0
+
+- Input System support is now built in: when the Input System package is
+  present, remote touches are fed in as a virtual touchscreen
+  ("HyperSonic Touchscreen"), so `Touchscreen.current`, EnhancedTouch and
+  actions bound to pointer/touch see them like real touches. No setup
+  needed; projects without the Input System package are unaffected.
+- uGUI support is now built in: during Play, remote touches are forwarded
+  to the EventSystem automatically, so buttons, toggles, sliders, scroll
+  views and drag/swipe areas in any project react to the phone with no
+  setup. Projects that already forward touches to uGUI themselves can opt
+  out with the scripting define HYPERSONIC_NO_UGUI_BRIDGE.
+- Fix a touch's Ended phase being lost when Began, Moved and Ended for one
+  finger arrive in the same batch: the per-finger queue cleanup could
+  discard the queued Ended, so the touch never ended (lost clicks, stuck
+  drags). Every phase transition is now published, one per frame.
+- New package Sample: an ORK Framework adapter that makes ORK interaction
+  HUD prompts (event interactions, scene changers) react to remote taps.
+  Import it from the Package Manager's Samples section if you use ORK.
+
 ## 1.1.1
 
 - Fix touch phases being lost when several packets for one finger arrive

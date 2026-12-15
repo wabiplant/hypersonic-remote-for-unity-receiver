@@ -3,17 +3,26 @@
     "name": "wabiplant"
   },
   "dependencies": {},
-  "description": "Receiver for the HyperSonic Remote iOS app. Play-test your game in the Unity Editor with real multi-touch from an iPhone over Wi-Fi or USB, with an optional live game view in your device's exact aspect ratio. Auto-starts on Play — no scene setup required.",
+  "description": "Receiver for the HyperSonic Remote iOS app. Play-test your game in the Unity Editor with real multi-touch from an iPhone over Wi-Fi or USB, with an optional live game view in your device's exact aspect ratio. Works with uGUI and the Input System out of the box. Auto-starts on Play — no scene setup required.",
   "displayName": "HyperSonic Remote for Unity Receiver",
   "keywords": [
     "remote",
     "touch",
     "input",
+    "inputsystem",
+    "ugui",
     "playtest",
     "device",
     "editor"
   ],
   "name": "com.wabiplant.hypersonic-remote",
   "unity": "2022.3",
-  "version": "1.1.1"
+  "version": "1.2.0",
+  "samples": [
+    {
+      "displayName": "ORK Framework interaction adapter",
+      "description": "Makes ORK Framework interaction HUD prompts (event interactions, scene changers) react to remote taps in the editor.",
+      "path": "Samples~/ORKInteractionAdapter"
+    }
+  ]
 }

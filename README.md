@@ -54,9 +54,36 @@ Just add the package, press Play, and connect from the iPhone app.
 - Firewall prompts: allow Unity to accept local-network connections the
   first time (macOS: also allow "Local Network" in Privacy settings).
 
+## Input coverage
+
+- **Input System — built in.** If your project uses the Input System
+  package, remote touches are fed in as a virtual touchscreen
+  ("HyperSonic Touchscreen"), so `Touchscreen.current`, EnhancedTouch and
+  actions bound to pointer/touch see them like real touches. Nothing to
+  set up; projects without the Input System package are unaffected.
+- **uGUI — built in.** Buttons, toggles, sliders, scroll views and drag/swipe
+  areas work out of the box: remote touches are forwarded to the EventSystem
+  automatically during Play. (If your project already forwards the receiver's
+  touches to uGUI itself, add the scripting define
+  `HYPERSONIC_NO_UGUI_BRIDGE` to avoid double input.)
+- **Your own code** — read `HyperSonicReceiver.Touches` (below); it mirrors
+  `UnityEngine.Touch`, with touch phases guaranteed to stay visible for a
+  full frame each, like the built-in input.
+- **Frameworks that poll input themselves** (rather than using uGUI events)
+  may need a small adapter. An ORK Framework adapter is included as a
+  package Sample (Package Manager → this package → Samples).
+- **Legacy `Input.touches` / `Input.mousePosition` polling** — Unity offers
+  no API for a package to feed the built-in `Input` class (the official
+  Unity Remote is part of the engine itself), so code that polls only those
+  cannot see remote touches. Merge `HyperSonicReceiver.Touches` at your
+  input entry point instead — usually a few lines where you already read
+  touches.
+
 ## Reading touches in your game
 
-`Input.touches` can't be fed from C#, so read remote touches alongside your
+Input System and uGUI projects need nothing here — touches arrive through
+the virtual touchscreen and the EventSystem automatically. For your own
+code, `Input.touches` can't be fed from C#, so read remote touches alongside your
 normal input:
 
 ```csharp
